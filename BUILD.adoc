@@ -33,11 +33,13 @@ Replace `xxxxxxxx` with the quay user/organization.
 
 [source,bash]
 ----
-AWX_GLPI_VERSION=0.0.4
+AWX_GLPI_VERSION=0.0.5
 ----
 
 [source,bash]
 ----
+ansible-builder build --tag awx-ee-glpi:$(cat version.txt)
+
 ansible-builder build --tag xxxxxxxx/awx-ee-glpi:${AWX_GLPI_VERSION} --container-runtime podman --file awx/config/execution-environment/glpi/execution-environment.yml --context awx/config/execution-environment/glpi/
 ----
 
@@ -56,7 +58,7 @@ podman image ls | grep ee
 [source,]
 ----
 REPOSITORY                                   TAG                  IMAGE ID      CREATED         SIZE
-localhost/xxxxxxxx/awx-ee-glpi          0.0.1                0dfd4e306b8a  5 minutes ago   1.1 GB
+localhost/awx-ee-glpi          0.0.1                0dfd4e306b8a  5 minutes ago   1.1 GB
 ----
 
 === Push the image to Quay.io

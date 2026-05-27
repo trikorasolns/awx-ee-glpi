@@ -3,19 +3,19 @@ version: 3
 
 build_arg_defaults:
   ANSIBLE_GALAXY_CLI_COLLECTION_OPTS: '--pre'
-  
+
 dependencies:
   python_interpreter:
     package_system: python3  # (optional) name of a Python interpreter OS package to install
-    python_path: /usr/bin/python3  # (optional) path to the Python interpreter to use
+    # python_path: /usr/bin/python3  # (optional) path to the Python interpreter to use
 
   ansible_core:  # (optional) install ansible-core if the base image doesn't already contain it
     # package_pip: ansible-core
-    package_pip: ansible-core==2.14.3
+    package_pip: ansible-core==2.18.3
     # package_pip: https://github.com/ansible/ansible/archive/refs/tags/v2.13.2.tar.gz   # install from a GH ref tarball
 
   ansible_runner:  # (optional) install ansible-runner if the base image doesn't already contain it
-    #package_pip: ansible-runner==2.2.1   # install specific version from PyPI
+    # package_pip: ansible-runner==2.2.1   # install specific version from PyPI
     package_pip: ansible-runner
 
   # lists of Ansible collections and/or roles to install (or the filename of an Ansible Galaxy CLI requirements YAML file)
@@ -49,14 +49,13 @@ images:
     # name: docker.io/redhat/ubi9:latest
     # name: quay.io/centos/centos:stream8  # vanilla image!
     # name: quay.io/centos/centos:stream9  # vanilla image!
-    name: registry.fedoraproject.org/fedora:38  # vanilla image!
+    name: registry.fedoraproject.org/fedora:42  # vanilla image!
     # name: registry.access.redhat.com/ubi9/ubi:latest  # vanilla image!
 
 # options:
 #   user: '1000'  # (optional) sets the username or UID
 #   # tags:  # (optional) sets tags
 #   #   - 'ee_development:latest'
-
 
 
 # additional_build_files:
@@ -79,4 +78,4 @@ additional_build_steps:
     - RUN echo This is a post-install command!
     - RUN ls -la /etc
     - COPY glpi-api.yml /runner/glpi-api.yml
-    - RUN ln -s /usr/bin/python3 /usr/bin/python
+    # - RUN ln -s /usr/bin/python3 /usr/bin/python

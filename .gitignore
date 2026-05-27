@@ -1,4 +1,7 @@
-.vscode
-
 **/_build/
 ee/Containerfile
+
+# IDE
+.vscode
+
+.ansible

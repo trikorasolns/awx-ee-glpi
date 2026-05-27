@@ -7,6 +7,13 @@ Antonio C. <sp38af (at) trikorasolutions (dot) com>
 :toclevels: 3
 :toc-title: Table of Contents
 :description: AWX Execution Environment for GLPI inventory.
+ifdef::env-github[]
+:tip-caption: :bulb:
+:note-caption: :information_source:
+:important-caption: :heavy_exclamation_mark:
+:caution-caption: :fire:
+:warning-caption: :warning:
+endif::[]
 
 == Introduction
 
@@ -14,7 +21,7 @@ Antonio C. <sp38af (at) trikorasolutions (dot) com>
 This project implements an 
  link:https://ansible.readthedocs.io/projects/awx/en/latest/userguide/execution_environments.html[AWX Execution Environment] 
  required to build an AWX inventory from a 
- link:https://glpi-project.org/[GLPI] installation.
+ link:https://glpi-project.org/[GLPI] deployment.
 
 == Requirements
 
